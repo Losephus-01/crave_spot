@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Simple boiled egg on the side">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFF3E8"/>
+      <stop offset="100%" stop-color="#F7D3B8"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="90" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="540" cy="520" r="110" fill="#1F6B3A" opacity="0.06"/>
+  <g filter="url(#softShadow)"><circle cx="300" cy="315" r="185" fill="#FFFFFF"/></g><ellipse cx="300" cy="315" rx="88" ry="110" fill="#FFFDF9" stroke="#E5DDD0" stroke-width="4"/><circle cx="300" cy="328" r="46" fill="#F5B82E"/>
+</svg>

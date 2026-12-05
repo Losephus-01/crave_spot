@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Tender braised Beef">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFF3E8"/>
+      <stop offset="100%" stop-color="#F7D3B8"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="90" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="540" cy="520" r="110" fill="#1F6B3A" opacity="0.06"/>
+  <g filter="url(#softShadow)"><circle cx="300" cy="315" r="185" fill="#FFFFFF"/></g><rect x="195" y="250" width="95" height="75" rx="18" fill="#7D321B"/><rect x="305" y="280" width="100" height="78" rx="18" fill="#8C3A20"/>
+</svg>

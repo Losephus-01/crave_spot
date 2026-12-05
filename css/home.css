@@ -1,0 +1,637 @@
+
+
+/* Hero Section */
+.hero {
+  padding-top: 36px;
+  padding-bottom: 56px;
+  background-color: var(--white);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero__lead {
+  font-size: 18px;
+  max-width: 48ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 4px;
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  width: 100%;
+  padding-top: 20px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-thin);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hero__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__fact i {
+  color: var(--green);
+}
+
+/* Hero Visual Column */
+.hero__visual {
+  position: relative;
+  padding-right: 16px;
+  padding-bottom: 18px;
+  max-width: 440px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.hero__arch {
+  aspect-ratio: 4 / 5;
+}
+
+.hero__stamp {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  z-index: 3;
+}
+
+.hero__floating-card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  background-color: var(--white);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  max-width: calc(100% - 16px);
+}
+
+.hero__floating-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.hero__floating-dish {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 4.5vw, 18px);
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* ---------- Repeating Dish Strip ---------- */
+.dish-strip {
+  background-color: var(--green);
+  color: var(--white);
+  padding-block: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dish-strip__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: strip-scroll 28s linear infinite;
+}
+
+.dish-strip:hover .dish-strip__track {
+  animation-play-state: paused;
+}
+
+@keyframes strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- 01 - Welcome ---------- */
+.welcome__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.welcome__heading {
+  margin-top: 12px;
+}
+
+.welcome__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* ---------- 02 - Fan Favorites (Phone Slider -> Desktop Uneven Grid) ---------- */
+.favorites__header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.favorites__heading-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Doodle 1: Steam squiggle above Jollof card */
+.doodle-steam {
+  position: absolute;
+  top: -30px;
+  left: 24px;
+  width: 52px;
+  height: 36px;
+  color: var(--orange);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Mobile: Sideways scroll-snap slider with next card peeking from right */
+.favorites__grid {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-top: 32px;
+  padding-bottom: 12px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.favorites__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.fav-card {
+  position: relative;
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.fav-card:hover {
+  transform: translateY(-4px);
+}
+
+.fav-card__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+  background-color: var(--light-orange);
+  aspect-ratio: 4 / 5;
+}
+
+.fav-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.fav-card:hover .fav-card__photo img {
+  transform: scale(1.04);
+}
+
+.fav-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fav-card__name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.15;
+}
+
+/* ---------- 03 - Why Crave Spot (Light Green Band + Wavy Edges) ---------- */
+.why-band {
+  background-color: var(--white);
+}
+
+.why-band__inner {
+  background-color: var(--light-green);
+  padding-block: 48px;
+}
+
+.why-band__top {
+  margin-bottom: 32px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.why-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.why-item__icon {
+  width: 36px;
+  height: 36px;
+  color: var(--green);
+}
+
+.why-item__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.why-item__desc {
+  font-size: 15px;
+  color: var(--black);
+  line-height: 1.5;
+}
+
+/* ---------- 04 - Our Story ---------- */
+.story__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.story__photos {
+  position: relative;
+  padding-bottom: 40px;
+  padding-right: 18px;
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.story__main-photo {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--light-green);
+}
+
+.story__main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story__overlap-photo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 6px solid var(--white);
+  box-shadow: var(--shadow-soft);
+  transform: rotate(-3deg);
+  background-color: var(--light-orange);
+}
+
+.story__overlap-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story__content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.story__values {
+  font-weight: 600;
+  color: var(--green);
+}
+
+.story__mv {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-thin);
+}
+
+.story__mv-col p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* ---------- Find Us Block ---------- */
+.find-us-section {
+  padding-top: 0;
+}
+
+.find-us-card {
+  background-color: var(--light-green);
+  border-radius: var(--radius-xl);
+  padding: 28px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.find-us-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.find-us-list {
+  width: 100%;
+  border-top: 1px solid var(--border-thin);
+}
+
+.find-us-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border-thin);
+  font-size: 15px;
+}
+
+.find-us-list__row strong {
+  color: var(--green);
+}
+
+.find-us-card__map {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid rgba(31, 107, 58, 0.16);
+  background-color: var(--white);
+}
+
+.find-us-card__map img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Call to Action Band ---------- */
+.cta-band-wrap {
+  background-color: var(--white);
+}
+
+.cta-band {
+  background-color: var(--orange);
+  color: var(--black);
+  padding-block: 52px 68px;
+  text-align: center;
+}
+
+.cta-band__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.cta-band__title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-band__heading {
+  font-size: clamp(38px, 9vw, 64px);
+  color: var(--black);
+}
+
+/* Doodle 2: Sparkle beside Hungry yet? */
+.doodle-sparkle {
+  position: absolute;
+  top: -14px;
+  right: -24px;
+  width: 24px;
+  height: 24px;
+  color: var(--black);
+}
+
+/* ---------- Phone 2x2 Grid & Tablet / Desktop Upgrades ---------- */
+@media (min-width: 360px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}
+
+@media (min-width: 600px) {
+  .favorites__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .fav-card {
+    flex: none;
+  }
+
+  .fav-card--tall {
+    grid-column: span 2;
+  }
+
+  .fav-card--tall .fav-card__photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .fav-card__name {
+    font-size: 22px;
+  }
+
+  .find-us-card {
+    padding: 36px;
+  }
+
+  .doodle-sparkle {
+    top: -18px;
+    right: -34px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .story__mv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .story__mv-col:first-child {
+    padding-right: 24px;
+    border-right: 1px solid var(--border-thin);
+  }
+
+  .find-us-card {
+    padding: 48px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-top: 56px;
+    padding-bottom: 84px;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+  }
+
+  .hero__visual {
+    max-width: none;
+  }
+
+  .hero__stamp {
+    top: -12px;
+    left: -28px;
+  }
+
+  .hero__floating-card {
+    left: -28px;
+    bottom: 12px;
+    padding: 14px 18px;
+  }
+
+  .welcome__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 56px;
+  }
+
+  /* Uneven Desktop Grid for Fan Favorites */
+  .favorites__grid {
+    grid-template-columns: 1.25fr 1fr 0.82fr;
+    grid-template-rows: auto auto;
+    gap: 28px;
+  }
+
+  .fav-card--tall {
+    grid-column: auto;
+    grid-row: span 2;
+  }
+
+  .fav-card--tall .fav-card__photo {
+    height: 100%;
+    min-height: 460px;
+    aspect-ratio: auto;
+  }
+
+  .fav-card--medium .fav-card__photo {
+    border-radius: var(--radius-md);
+    aspect-ratio: 4 / 3;
+  }
+
+  .fav-card--small .fav-card__photo {
+    border-radius: var(--radius-md);
+    aspect-ratio: 1 / 1;
+  }
+
+  .why-band__inner {
+    padding-block: 72px;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .why-item {
+    padding-inline: 28px;
+    border-right: 1px solid var(--border-thin);
+  }
+
+  .why-item:first-child {
+    padding-left: 0;
+  }
+
+  .why-item:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .story__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 64px;
+  }
+
+  .find-us-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+    padding: 56px;
+  }
+
+  .cta-band__heading {
+    font-size: 64px;
+  }
+
+  .doodle-sparkle {
+    right: -46px;
+    width: 40px;
+    height: 40px;
+  }
+}

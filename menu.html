@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — The Crave Spot</title>
+  <meta name="description" content="Explore today’s specials, Nigerian mains, suya appetizers, grilled proteins, fast food, and cold drinks at The Crave Spot in Ibadan.">
+
+  <!-- Google Fonts: Fraunces & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (CSS-only, no JavaScript) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==================== 1. SHARED HEADER ==================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-logo" href="index.html" aria-label="The Crave Spot Home">
+        <svg class="brand-logo__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M22 14C20 10 24 7 24 4C28 7 29 12 24 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 4C29 4 32 7 31 11C27 11 24 8 24 4Z" fill="currentColor"/>
+          <path d="M16 17C14.5 14 16.5 11.5 16 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M31 17C32.5 14.5 30.5 12 31 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M8 24H40C40 33.5 33 40 24 40C15 40 8 33.5 8 24Z" fill="currentColor"/>
+          <path d="M17 42H31" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-logo__text">The Crave Spot</span>
+      </a>
+
+      <input class="nav-toggle-input" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label class="nav-toggle-label" for="nav-toggle">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        <span>Menu</span>
+      </label>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Home</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="menu.html" aria-current="page">Menu</a></li>
+          <li>
+            <a class="site-nav__cta" href="order.html">
+              <span>Order</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== 2. TITLE & SPICE LEGEND ==================== -->
+    <section class="menu-hero" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu-hero__top">
+          <div class="menu-hero__text">
+            <span class="eyebrow">The Menu</span>
+            <h1 id="menu-title" class="page-heading">
+              Pick your <span class="highlight-word">craving.</span>
+            </h1>
+            <p>Everything is cooked fresh, every day.</p>
+          </div>
+
+          <div class="round-stamp menu-hero__stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="stamp-circle-menu" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text fill="#1A1A1A" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.8">
+                <textPath href="#stamp-circle-menu" startOffset="2%">FRESH DAILY * IBADAN * COME HUNGRY *</textPath>
+              </text>
+              <path d="M60 44C68 48 70 58 60 72C50 58 52 48 60 44Z" fill="#1F6B3A"/>
+              <path d="M60 49V75" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="spice-legend" aria-label="Spice level guide">
+          <span class="spice-legend__label">Spice guide:</span>
+          <span class="spice-legend__item">
+            <span>Mild</span>
+            <span class="spice-dots" aria-hidden="true">
+              <span class="spice-dot spice-dot--filled"></span>
+              <span class="spice-dot"></span>
+              <span class="spice-dot"></span>
+            </span>
+          </span>
+          <span class="spice-legend__item">
+            <span>Medium</span>
+            <span class="spice-dots" aria-hidden="true">
+              <span class="spice-dot spice-dot--filled"></span>
+              <span class="spice-dot spice-dot--filled"></span>
+              <span class="spice-dot"></span>
+            </span>
+          </span>
+          <span class="spice-legend__item">
+            <span>Hot</span>
+            <span class="spice-dots" aria-hidden="true">
+              <span class="spice-dot spice-dot--filled"></span>
+              <span class="spice-dot spice-dot--filled"></span>
+              <span class="spice-dot spice-dot--filled"></span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STICKY SECTION NAV ==================== -->
+    <nav class="menu-nav-bar" aria-label="Menu sections">
+      <div class="container">
+        <div class="menu-nav-pills">
+          <a class="menu-pill menu-pill--active" href="#specials">Specials <span class="menu-pill__count">2</span></a>
+          <a class="menu-pill" href="#appetizers">Appetizers <span class="menu-pill__count">3</span></a>
+          <a class="menu-pill" href="#mains">Mains <span class="menu-pill__count">7</span></a>
+          <a class="menu-pill" href="#proteins">Proteins &amp; Sides <span class="menu-pill__count">5</span></a>
+          <a class="menu-pill" href="#fast-food">Fast Food <span class="menu-pill__count">3</span></a>
+          <a class="menu-pill" href="#drinks">Drinks <span class="menu-pill__count">6</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== SECTION 01: SPECIALS (Light Orange) ==================== -->
+    <section id="specials" class="menu-section menu-section--light-orange" aria-labelledby="specials-title">
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,48 L0,24 C240,0 480,48 720,24 C960,0 1200,48 1440,24 L1440,48 Z" fill="#FFEBDD"/>
+        </svg>
+      </div>
+
+      <div class="menu-section__inner">
+        <div class="container">
+          <div class="menu-sec-head">
+            <div class="menu-sec-head__title-group">
+              <span class="menu-sec-head__num" aria-hidden="true">01</span>
+              <h2 id="specials-title" class="menu-sec-head__title">Today’s <em>Specials</em></h2>
+            </div>
+            <p class="menu-sec-head__note">Today’s favorites</p>
+          </div>
+
+          <div class="specials-grid">
+            <article class="special-card">
+              <div class="arch-wrap">
+                <div class="arch-photo special-card__photo">
+                  <img src="images/sunday-jollof-plate.svg" alt="Sunday Jollof Plate with grilled chicken and plantain">
+                </div>
+              </div>
+              <div class="special-card__body">
+                <h3 class="special-card__title">Sunday Jollof Plate</h3>
+                <p>Party-style jollof with grilled chicken.</p>
+                <div class="special-card__tags">
+                  <span class="spice-tag">
+                    Medium
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                  <span class="price-tag price-tag--lg">₦5,500</span>
+                </div>
+                <a class="link-green" href="order.html">
+                  <span>Add to order</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <article class="special-card">
+              <div class="arch-wrap">
+                <div class="arch-photo special-card__photo">
+                  <img src="images/egusi-pounded-yam.svg" alt="Egusi soup with soft pounded yam">
+                </div>
+              </div>
+              <div class="special-card__body">
+                <h3 class="special-card__title">Egusi &amp; Pounded Yam</h3>
+                <p>Rich melon-seed soup with soft pounded yam.</p>
+                <div class="special-card__tags">
+                  <span class="spice-tag">
+                    Medium
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                  <span class="price-tag price-tag--lg">₦3,500</span>
+                </div>
+                <a class="link-green" href="order.html">
+                  <span>Add to order</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,24 C1200,48 960,0 720,24 C480,48 240,0 0,24 Z" fill="#FFEBDD"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: APPETIZERS (White) ==================== -->
+    <section id="appetizers" class="menu-section menu-section--white" aria-labelledby="appetizers-title">
+      <div class="menu-section__inner">
+        <div class="container">
+          <div class="menu-sec-head">
+            <div class="menu-sec-head__title-group">
+              <span class="menu-sec-head__num" aria-hidden="true">02</span>
+              <h2 id="appetizers-title" class="menu-sec-head__title">Warm <em>Appetizers</em></h2>
+            </div>
+            <p class="menu-sec-head__note">Small plates to start</p>
+          </div>
+
+          <div class="appetizers-grid">
+            <article class="app-item">
+              <div class="arch-photo app-item__photo">
+                <img src="images/puff-puff.svg" alt="Warm golden Puff-Puff dough bites">
+              </div>
+              <h3 class="app-item__title">Puff-Puff</h3>
+              <p>Golden, lightly sweet dough bites, served warm.</p>
+              <div class="app-item__tags">
+                <span class="spice-tag">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+                <span class="price-tag">₦1,500</span>
+              </div>
+            </article>
+
+            <article class="app-item">
+              <div class="arch-photo app-item__photo">
+                <img src="images/moi-moi.svg" alt="Steamed Moi Moi bean pudding">
+              </div>
+              <h3 class="app-item__title">Moi Moi</h3>
+              <p>Steamed bean pudding with peppers and onion.</p>
+              <div class="app-item__tags">
+                <span class="spice-tag">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+                <span class="price-tag">₦1,000</span>
+              </div>
+            </article>
+
+            <article class="app-item">
+              <div class="arch-photo app-item__photo">
+                <img src="images/suya-skewers.svg" alt="Grilled beef Suya Skewers with yaji spice">
+              </div>
+              <h3 class="app-item__title">Suya Skewers</h3>
+              <p>Grilled beef with yaji spice, onions and tomato.</p>
+              <div class="app-item__tags">
+                <span class="spice-tag">
+                  Hot
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                  </span>
+                </span>
+                <span class="price-tag">₦2,500</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: MAINS (Light Green) ==================== -->
+    <section id="mains" class="menu-section menu-section--light-green" aria-labelledby="mains-title">
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,48 L0,24 C240,0 480,48 720,24 C960,0 1200,48 1440,24 L1440,48 Z" fill="#E8F3EA"/>
+        </svg>
+      </div>
+
+      <div class="menu-section__inner">
+        <div class="container">
+          <div class="menu-sec-head">
+            <div class="menu-sec-head__title-group">
+              <span class="menu-sec-head__num" aria-hidden="true">03</span>
+              <h2 id="mains-title" class="menu-sec-head__title">Hearty <em>Mains</em></h2>
+            </div>
+            <p class="menu-sec-head__note">Cooked fresh to order</p>
+          </div>
+
+          <div class="mains-layout">
+            <!-- Feature Main on Left -->
+            <article class="mains-feature">
+              <div class="mains-feature__photo-wrap">
+                <img src="images/jollof-rice.svg" alt="Smoky party-style Jollof Rice">
+                <div class="round-stamp mains-feature__stamp" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <defs>
+                      <path id="stamp-circle-mains" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/>
+                    </defs>
+                    <circle cx="60" cy="60" r="56" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <text fill="#1A1A1A" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.8">
+                      <textPath href="#stamp-circle-mains" startOffset="2%">FRESH DAILY * IBADAN * COME HUNGRY *</textPath>
+                    </text>
+                    <path d="M60 44C68 48 70 58 60 72C50 58 52 48 60 44Z" fill="#1F6B3A"/>
+                    <path d="M60 49V75" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="mains-feature__title">Jollof Rice</h3>
+              <p>Smoky, party-style rice, the way it should be.</p>
+              <div class="special-card__tags">
+                <span class="spice-tag">
+                  Medium
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+                <span class="price-tag price-tag--lg">₦3,000</span>
+              </div>
+            </article>
+
+            <!-- Classic Dotted Menu List on Right -->
+            <ul class="menu-list">
+              <li class="menu-list__item">
+                <div class="menu-list__row">
+                  <h3 class="menu-list__name">Fried Rice</h3>
+                  <span class="menu-list__dots" aria-hidden="true"></span>
+                  <span class="menu-list__price">₦3,000</span>
+                </div>
+                <div class="menu-list__sub">
+                  <p class="menu-list__desc">Veggie-packed rice, light and tasty.</p>
+                  <span class="menu-list__spice">
+                    Mild
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                </div>
+              </li>
+
+              <li class="menu-list__item">
+                <div class="menu-list__row">
+                  <h3 class="menu-list__name">Pounded Yam &amp; Egusi Soup</h3>
+                  <span class="menu-list__dots" aria-hidden="true"></span>
+                  <span class="menu-list__price">₦3,500</span>
+                </div>
+                <div class="menu-list__sub">
+                  <p class="menu-list__desc">Soft pounded yam with rich melon-seed soup.</p>
+                  <span class="menu-list__spice">
+                    Medium
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                </div>
+              </li>
+
+              <li class="menu-list__item">
+                <div class="menu-list__row">
+                  <h3 class="menu-list__name">Amala &amp; Ewedu</h3>
+                  <span class="menu-list__dots" aria-hidden="true"></span>
+                  <span class="menu-list__price">₦3,500</span>
+                </div>
+                <div class="menu-list__sub">
+                  <p class="menu-list__desc">Soft amala with silky ewedu soup.</p>
+                  <span class="menu-list__spice">
+                    Mild
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                </div>
+              </li>
+
+              <li class="menu-list__item">
+                <div class="menu-list__row">
+                  <h3 class="menu-list__name">White Rice &amp; Chicken Stew</h3>
+                  <span class="menu-list__dots" aria-hidden="true"></span>
+                  <span class="menu-list__price">₦4,000</span>
+                </div>
+                <div class="menu-list__sub">
+                  <p class="menu-list__desc">Plain rice with a rich, bold chicken stew.</p>
+                  <span class="menu-list__spice">
+                    Medium
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                </div>
+              </li>
+
+              <li class="menu-list__item">
+                <div class="menu-list__row">
+                  <h3 class="menu-list__name">Catfish Peppersoup</h3>
+                  <span class="menu-list__dots" aria-hidden="true"></span>
+                  <span class="menu-list__price">₦4,500</span>
+                </div>
+                <div class="menu-list__sub">
+                  <p class="menu-list__desc">Hot, peppery broth with tender catfish.</p>
+                  <span class="menu-list__spice">
+                    Hot
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                    </span>
+                  </span>
+                </div>
+              </li>
+
+              <li class="menu-list__item">
+                <div class="menu-list__row">
+                  <h3 class="menu-list__name">Jollof Spaghetti</h3>
+                  <span class="menu-list__dots" aria-hidden="true"></span>
+                  <span class="menu-list__price">₦3,000</span>
+                </div>
+                <div class="menu-list__sub">
+                  <p class="menu-list__desc">Spaghetti cooked in smoky jollof sauce.</p>
+                  <span class="menu-list__spice">
+                    Medium
+                    <span class="spice-dots" aria-hidden="true">
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot spice-dot--filled"></span>
+                      <span class="spice-dot"></span>
+                    </span>
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,24 C1200,48 960,0 720,24 C480,48 240,0 0,24 Z" fill="#E8F3EA"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: PROTEINS & SIDES (White) ==================== -->
+    <section id="proteins" class="menu-section menu-section--white" aria-labelledby="proteins-title">
+      <div class="menu-section__inner">
+        <div class="container">
+          <div class="menu-sec-head">
+            <div class="menu-sec-head__title-group">
+              <span class="menu-sec-head__num" aria-hidden="true">04</span>
+              <h2 id="proteins-title" class="menu-sec-head__title">Proteins &amp; <em>Sides</em></h2>
+            </div>
+            <p class="menu-sec-head__note">Fresh off the grill</p>
+          </div>
+
+          <div class="proteins-strip">
+            <img src="images/grilled-chicken.svg" alt="Freshly grilled chicken seasoned with bold spices">
+          </div>
+
+          <ul class="proteins-grid">
+            <li class="menu-list__item">
+              <div class="menu-list__row">
+                <h3 class="menu-list__name">Grilled Chicken</h3>
+                <span class="menu-list__dots" aria-hidden="true"></span>
+                <span class="menu-list__price">₦3,000</span>
+              </div>
+              <div class="menu-list__sub">
+                <p class="menu-list__desc">Fresh off the grill, with a little heat.</p>
+                <span class="menu-list__spice">
+                  Medium
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </li>
+
+            <li class="menu-list__item">
+              <div class="menu-list__row">
+                <h3 class="menu-list__name">Peppered Turkey</h3>
+                <span class="menu-list__dots" aria-hidden="true"></span>
+                <span class="menu-list__price">₦4,000</span>
+              </div>
+              <div class="menu-list__sub">
+                <p class="menu-list__desc">Turkey tossed in a hot pepper sauce.</p>
+                <span class="menu-list__spice">
+                  Hot
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                  </span>
+                </span>
+              </div>
+            </li>
+
+            <li class="menu-list__item">
+              <div class="menu-list__row">
+                <h3 class="menu-list__name">Fried Fish</h3>
+                <span class="menu-list__dots" aria-hidden="true"></span>
+                <span class="menu-list__price">₦2,500</span>
+              </div>
+              <div class="menu-list__sub">
+                <p class="menu-list__desc">Crispy outside, soft inside.</p>
+                <span class="menu-list__spice">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </li>
+
+            <li class="menu-list__item">
+              <div class="menu-list__row">
+                <h3 class="menu-list__name">Beef</h3>
+                <span class="menu-list__dots" aria-hidden="true"></span>
+                <span class="menu-list__price">₦1,500</span>
+              </div>
+              <div class="menu-list__sub">
+                <p class="menu-list__desc">Tender beef to go with any meal.</p>
+                <span class="menu-list__spice">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </li>
+
+            <li class="menu-list__item">
+              <div class="menu-list__row">
+                <h3 class="menu-list__name">Egg</h3>
+                <span class="menu-list__dots" aria-hidden="true"></span>
+                <span class="menu-list__price">₦500</span>
+              </div>
+              <div class="menu-list__sub">
+                <p class="menu-list__desc">A simple boiled egg on the side.</p>
+                <span class="menu-list__spice">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: FAST FOOD (Light Orange) ==================== -->
+    <section id="fast-food" class="menu-section menu-section--light-orange" aria-labelledby="fastfood-title">
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,48 L0,24 C240,0 480,48 720,24 C960,0 1200,48 1440,24 L1440,48 Z" fill="#FFEBDD"/>
+        </svg>
+      </div>
+
+      <div class="menu-section__inner">
+        <div class="container">
+          <div class="menu-sec-head">
+            <div class="menu-sec-head__title-group">
+              <span class="menu-sec-head__num" aria-hidden="true">05</span>
+              <h2 id="fastfood-title" class="menu-sec-head__title">Quick <em>Fast Food</em></h2>
+            </div>
+            <p class="menu-sec-head__note">Hot, crispy &amp; wrapped</p>
+          </div>
+
+          <div class="fastfood-grid">
+            <article class="circle-dish">
+              <div class="circle-dish__photo">
+                <img src="images/chicken-burger.svg" alt="Crispy Chicken Burger in a soft bun">
+              </div>
+              <h3 class="circle-dish__name">Chicken Burger</h3>
+              <p>Crispy chicken in a soft bun.</p>
+              <div class="circle-dish__tags">
+                <span class="price-tag">₦4,000</span>
+                <span class="spice-tag">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </article>
+
+            <article class="circle-dish circle-dish--overlap">
+              <div class="circle-dish__photo">
+                <img src="images/french-fries.svg" alt="Hot golden French Fries">
+              </div>
+              <h3 class="circle-dish__name">French Fries</h3>
+              <p>Hot, golden and salted just right.</p>
+              <div class="circle-dish__tags">
+                <span class="price-tag">₦2,000</span>
+                <span class="spice-tag">
+                  Mild
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </article>
+
+            <article class="circle-dish">
+              <div class="circle-dish__photo">
+                <img src="images/chicken-shawarma.svg" alt="Chicken Shawarma wrap with veggies and sauce">
+              </div>
+              <h3 class="circle-dish__name">Chicken Shawarma</h3>
+              <p>Chicken, veggies and sauce in a warm wrap.</p>
+              <div class="circle-dish__tags">
+                <span class="price-tag">₦3,500</span>
+                <span class="spice-tag">
+                  Medium
+                  <span class="spice-dots" aria-hidden="true">
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot spice-dot--filled"></span>
+                    <span class="spice-dot"></span>
+                  </span>
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,24 C1200,48 960,0 720,24 C480,48 240,0 0,24 Z" fill="#FFEBDD"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: DRINKS (White, No Spice Tags) ==================== -->
+    <section id="drinks" class="menu-section menu-section--white" aria-labelledby="drinks-title">
+      <div class="menu-section__inner">
+        <div class="container">
+          <div class="menu-sec-head">
+            <div class="menu-sec-head__title-group">
+              <span class="menu-sec-head__num" aria-hidden="true">06</span>
+              <h2 id="drinks-title" class="menu-sec-head__title">Cold <em>Drinks</em></h2>
+            </div>
+            <p class="menu-sec-head__note">Served ice cold</p>
+          </div>
+
+          <div class="drinks-grid">
+            <article class="drink-card">
+              <div class="drink-card__photo">
+                <img src="images/fresh-fruit-juice.svg" alt="Cold glass of Fresh Fruit Juice">
+              </div>
+              <h3 class="drink-card__name">Fresh Fruit Juice</h3>
+              <p class="drink-card__desc">Fruit juice made fresh, served cold.</p>
+              <span class="price-tag">₦2,000</span>
+            </article>
+
+            <article class="drink-card">
+              <div class="drink-card__photo">
+                <img src="images/zobo.svg" alt="Chilled Zobo hibiscus drink with pineapple">
+              </div>
+              <h3 class="drink-card__name">Zobo</h3>
+              <p class="drink-card__desc">Chilled hibiscus drink with ginger and pineapple.</p>
+              <span class="price-tag">₦1,000</span>
+            </article>
+
+            <article class="drink-card">
+              <div class="drink-card__photo">
+                <img src="images/chapman.svg" alt="Fizzy Chapman citrus mocktail">
+              </div>
+              <h3 class="drink-card__name">Chapman</h3>
+              <p class="drink-card__desc">Fizzy, fruity citrus mocktail with a splash of bitters.</p>
+              <span class="price-tag">₦2,000</span>
+            </article>
+
+            <article class="drink-card">
+              <div class="drink-card__photo">
+                <img src="images/tigernut-drink.svg" alt="Creamy cold Tigernut Drink">
+              </div>
+              <h3 class="drink-card__name">Tigernut Drink</h3>
+              <p class="drink-card__desc">Creamy, naturally sweet, served cold.</p>
+              <span class="price-tag">₦1,500</span>
+            </article>
+
+            <article class="drink-card">
+              <div class="drink-card__photo">
+                <img src="images/soft-drinks.svg" alt="Ice cold Soft Drinks">
+              </div>
+              <h3 class="drink-card__name">Soft Drinks</h3>
+              <p class="drink-card__desc">Your favorite fizzy drink, ice cold.</p>
+              <span class="price-tag">₦700</span>
+            </article>
+
+            <article class="drink-card">
+              <div class="drink-card__photo">
+                <img src="images/bottled-water.svg" alt="Cold Bottled Water">
+              </div>
+              <h3 class="drink-card__name">Bottled Water</h3>
+              <p class="drink-card__desc">Cold, clean and simple.</p>
+              <span class="price-tag">₦500</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CALL TO ACTION ==================== -->
+    <section aria-labelledby="menu-cta-title">
+      <div class="wave-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,48 L0,24 C240,0 480,48 720,24 C960,0 1200,48 1440,24 L1440,48 Z" fill="#1F6B3A"/>
+        </svg>
+      </div>
+
+      <div class="menu-cta">
+        <div class="container menu-cta__inner">
+          <h2 id="menu-cta-title" class="menu-cta__heading font-display">
+            Ready to <em>order</em>?
+          </h2>
+          <a class="btn btn--orange" href="order.html">
+            <span>Order Now</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. SHARED FOOTER ==================== -->
+  <div class="menu-cta__divider">
+    <div class="container"><hr class="thin-rule" style="border-color: rgba(255,255,255,0.22);"></div>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__motto">Come hungry. Leave <em>happy.</em></p>
+
+      <div class="site-footer__grid">
+        <div>
+          <h3 class="site-footer__heading">Address</h3>
+          <p class="site-footer__text">
+            Ring Road, Ibadan,<br>
+            Oyo State, Nigeria
+          </p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Opening Hours</h3>
+          <p class="site-footer__text">
+            Every day (Monday – Sunday)<br>
+            8:00 AM – 10:00 PM
+          </p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Quick Links &amp; Contact</h3>
+          <ul class="site-footer__links">
+            <li><a class="site-footer__link" href="index.html">Home</a></li>
+            <li><a class="site-footer__link" href="menu.html">Menu</a></li>
+            <li><a class="site-footer__link" href="order.html">Order &amp; Contact</a></li>
+            <li><a class="site-footer__link" href="tel:+2348000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i> +234 800 000 0000</a></li>
+            <li><a class="site-footer__link" href="mailto:hello@thecravespot.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> hello@thecravespot.com</a></li>
+          </ul>
+          <div class="social-row" aria-label="Social media">
+            <a class="social-pill" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook @thecravespot">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a class="social-pill" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram @thecravespot">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a class="social-pill" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok @thecravespot">
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© 2026 The Crave Spot · Ibadan</span>
+        <span>HTML &amp; CSS only · CSC 109 Group Project</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Soft Amala with silky Ewedu soup">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#EDF7EF"/>
+      <stop offset="100%" stop-color="#CFE5D4"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="90" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="540" cy="520" r="110" fill="#1F6B3A" opacity="0.06"/>
+  
+  <g filter="url(#softShadow)">
+    <circle cx="300" cy="315" r="198" fill="#FFFFFF"/>
+    <circle cx="300" cy="315" r="168" fill="#F7F2EB"/>
+  </g>
+  <!-- Ewedu + stew pool -->
+  <ellipse cx="330" cy="335" rx="125" ry="102" fill="#2A7A42"/>
+  <ellipse cx="360" cy="315" rx="52" ry="42" fill="#C9381E"/>
+  <!-- Amala mound -->
+  <ellipse cx="240" cy="305" rx="84" ry="74" fill="#6B442A"/>
+  <ellipse cx="234" cy="292" rx="64" ry="52" fill="#7D5134"/>
+
+</svg>

@@ -1,0 +1,847 @@
+/* ==========================================================================
+   THE CRAVE SPOT — Page 3: Order & Contact (css/order.css)
+   Mobile-first layout rules + pure CSS interactive states for order.html
+   ========================================================================== */
+
+/* ---------- Title & Delivery / Pickup Switch ---------- */
+.order-hero {
+  padding-top: 36px;
+  padding-bottom: 40px;
+  background-color: var(--white);
+}
+
+.order-hero__top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.order-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.order-hero__stamp {
+  align-self: flex-end;
+}
+
+/* Centered two-part pill switch */
+.order-switch-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.order-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--green);
+  background-color: var(--white);
+  max-width: 100%;
+}
+
+.order-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  background-color: var(--white);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Pure CSS state from top-level radio inputs */
+#mode-delivery:checked ~ .order-hero .order-switch__btn[for="mode-delivery"],
+#mode-pickup:checked ~ .order-hero .order-switch__btn[for="mode-pickup"] {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+#mode-delivery:focus-visible ~ .order-hero .order-switch__btn[for="mode-delivery"],
+#mode-pickup:focus-visible ~ .order-hero .order-switch__btn[for="mode-pickup"] {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Toggle Delivery Address vs Pickup Time fields in pure CSS */
+.field-pickup {
+  display: none;
+}
+
+.field-delivery {
+  display: flex;
+}
+
+#mode-pickup:checked ~ .order-main-section .field-delivery {
+  display: none;
+}
+
+#mode-pickup:checked ~ .order-main-section .field-pickup {
+  display: flex;
+}
+
+.confirm-note--pickup {
+  display: none;
+}
+
+#mode-pickup:checked ~ .confirm-screen .confirm-note--delivery {
+  display: none;
+}
+
+#mode-pickup:checked ~ .confirm-screen .confirm-note--pickup {
+  display: block;
+}
+
+/* ---------- 3. How It Works (4-Step Path) ---------- */
+.steps-section {
+  padding-top: 16px;
+  padding-bottom: 56px;
+}
+
+.steps-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.step-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Vertical dotted connector on phone */
+.step-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 60px;
+  bottom: -24px;
+  width: 2px;
+  border-left: 2px dotted var(--black);
+}
+
+.step-card__num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--orange);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-card__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.step-card__desc {
+  font-size: 15px;
+  color: var(--black);
+}
+
+.step-card__arrow {
+  display: none;
+}
+
+/* ---------- 4. Main Order Area (Dishes Left + Sticky Summary Right) ---------- */
+.order-main-section {
+  padding-bottom: 72px;
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.order-block-head {
+  margin-bottom: 24px;
+}
+
+.order-block-head h2 {
+  margin-top: 8px;
+}
+
+/* Collapsible 6 Menu Sections */
+.dish-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dish-group {
+  border-top: 1px solid var(--black);
+  padding-top: 12px;
+}
+
+.dish-group:last-child {
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 12px;
+}
+
+.dish-group__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.dish-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.dish-group__toggle-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--light-green);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dish-group[open] .dish-group__toggle-icon {
+  transform: rotate(45deg);
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.dish-picker-list {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+.dish-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding-block: 14px;
+  border-top: 1px solid rgba(26, 26, 26, 0.12);
+}
+
+.dish-row__img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--light-orange);
+}
+
+.dish-row__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dish-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dish-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.dish-row__name {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--black);
+}
+
+.dish-row__desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.dish-row__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  flex-shrink: 0;
+}
+
+/* Quantity Pill */
+.qty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--green);
+  background-color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.qty-pill__label {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.qty-pill__input {
+  width: 44px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.qty-pill__input:focus {
+  outline: none;
+}
+
+/* CSS-Only "Add" Toggle Pill */
+.add-check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.add-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--green);
+  background-color: var(--white);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.add-pill__added {
+  display: none;
+}
+
+.add-check:checked + .add-pill {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.add-check:checked + .add-pill .add-pill__idle {
+  display: none;
+}
+
+.add-check:checked + .add-pill .add-pill__added {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.add-check:focus-visible + .add-pill {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- 5. Your Details Form Card ---------- */
+.details-wrap {
+  margin-top: 48px;
+}
+
+.details-card {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 28px 22px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.form-field__input,
+.form-field__textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 2px solid var(--green);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--black);
+  transition: border-color var(--transition-fast);
+}
+
+.form-field__textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.form-field__input:focus,
+.form-field__textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+/* ---------- Right Column: Sticky Order Summary Card (Fixed Bar on Phone) ---------- */
+.summary-sidebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background-color: var(--light-orange);
+  border-top: 2px solid var(--orange);
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 24px rgba(26, 26, 26, 0.12);
+}
+
+.summary-card__desktop-body {
+  display: none;
+}
+
+.summary-card__mobile-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.summary-card__mobile-label {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.summary-card__mobile-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- 6. CSS :target Confirmation Screen ---------- */
+.confirm-screen {
+  display: none;
+  background-color: var(--light-green);
+  padding-block: 48px;
+  border-top: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  scroll-margin-top: 80px;
+}
+
+.confirm-screen:target {
+  display: block;
+}
+
+.confirm-card {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  background-color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.confirm-badge {
+  width: 78px;
+  height: 92px;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+  background-color: var(--green);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+
+.confirm-card__heading {
+  font-size: clamp(26px, 6.5vw, 34px);
+  color: var(--green);
+}
+
+.confirm-card__list {
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
+  border-top: 1px solid var(--border-thin);
+  margin-top: 8px;
+}
+
+.confirm-card__item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border-thin);
+  font-size: 15px;
+}
+
+.confirm-card__stamp {
+  margin-top: 8px;
+}
+
+.confirm-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+/* ---------- 7. FAQ Section (<details> + <summary>) ---------- */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.faq-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--black);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--black);
+}
+
+.faq-item__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: clamp(16px, 4.2vw, 18px);
+  color: var(--black);
+}
+
+.faq-item__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--green);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.faq-item[open] .faq-item__icon {
+  transform: rotate(45deg);
+  background-color: var(--orange);
+  color: var(--black);
+}
+
+.faq-item__a {
+  padding-bottom: 18px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* ---------- 8. Contact / Find Us Card ---------- */
+.contact-section {
+  padding-top: 0;
+}
+
+.contact-card {
+  background-color: var(--light-green);
+  border-radius: var(--radius-xl);
+  padding: 28px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.contact-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-rows {
+  border-top: 1px solid var(--border-thin);
+}
+
+.contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border-thin);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.contact-row__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--green);
+  color: var(--white);
+  font-size: 16px;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact-social-pill:hover {
+  background-color: var(--orange);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.contact-card__map {
+  max-width: 440px;
+  width: 100%;
+  padding-right: 16px;
+  margin-inline: auto;
+}
+
+.contact-card__map .arch-photo {
+  aspect-ratio: 4 / 4.2;
+}
+
+/* Extra bottom clearance on phone/tablet for fixed order bar */
+@media (max-width: 899px) {
+  .site-footer {
+    padding-bottom: 116px;
+  }
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (min-width: 480px) {
+  .order-switch__btn {
+    padding: 10px 22px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 600px) {
+  .order-hero__top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .dish-row__body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .details-card {
+    padding: 36px;
+  }
+
+  .confirm-card {
+    padding: 40px 32px;
+  }
+
+  .contact-card {
+    padding: 48px;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Horizontal 4-step path */
+  .steps-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .step-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .step-card:not(:last-child)::after {
+    left: 68px;
+    right: -12px;
+    top: 27px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    border-left: 0;
+    border-top: 2px dotted var(--black);
+  }
+
+  .step-card__arrow {
+    display: block;
+    position: absolute;
+    top: 19px;
+    right: -6px;
+    font-size: 12px;
+    color: var(--black);
+  }
+
+  /* 60 / 40 Order Main Area */
+  .order-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+    gap: 48px;
+  }
+
+  /* Sticky Desktop Summary Card */
+  .summary-sidebar {
+    position: sticky;
+    top: 96px;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    border-top: 0;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .summary-card__mobile-bar {
+    display: none;
+  }
+
+  .summary-card__desktop-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .summary-card__heading {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--black);
+  }
+
+  .summary-card__list {
+    border-top: 1px solid rgba(26, 26, 26, 0.16);
+  }
+
+  .summary-card__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 10px;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.16);
+    font-size: 15px;
+  }
+
+  .summary-card__note {
+    font-size: 14px;
+    color: var(--black);
+    line-height: 1.5;
+  }
+
+  .summary-card__submit {
+    width: 100%;
+  }
+
+  .confirm-card__stamp {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    margin-top: 0;
+  }
+
+  .faq-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 64px;
+  }
+
+  .contact-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 56px;
+    padding: 56px;
+  }
+}

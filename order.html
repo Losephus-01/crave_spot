@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order &amp; Contact — The Crave Spot</title>
+  <meta name="description" content="Order Nigerian food for pickup or delivery from The Crave Spot on Ring Road, Ibadan. Check FAQs, opening hours, and contact details.">
+
+  <!-- Google Fonts: Fraunces & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (CSS-only, no JavaScript) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==================== 1. SHARED HEADER (Active Order Outline) ==================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-logo" href="index.html" aria-label="The Crave Spot Home">
+        <svg class="brand-logo__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M22 14C20 10 24 7 24 4C28 7 29 12 24 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 4C29 4 32 7 31 11C27 11 24 8 24 4Z" fill="currentColor"/>
+          <path d="M16 17C14.5 14 16.5 11.5 16 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M31 17C32.5 14.5 30.5 12 31 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M8 24H40C40 33.5 33 40 24 40C15 40 8 33.5 8 24Z" fill="currentColor"/>
+          <path d="M17 42H31" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-logo__text">The Crave Spot</span>
+      </a>
+
+      <input class="nav-toggle-input" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu">
+      <label class="nav-toggle-label" for="nav-toggle">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        <span>Menu</span>
+      </label>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Home</a></li>
+          <li><a class="site-nav__link" href="menu.html">Menu</a></li>
+          <li>
+            <a class="site-nav__cta site-nav__cta--active" href="order.html" aria-current="page">
+              <span>Order</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Pure CSS Order Flow Form (HTML & CSS only) -->
+    <form id="order-top" class="order-flow" action="#confirmation" method="get">
+      <!-- Top-level CSS-only Delivery / Pickup Radios -->
+      <input class="sr-only mode-radio" type="radio" name="order_mode" id="mode-delivery" value="delivery" checked>
+      <input class="sr-only mode-radio" type="radio" name="order_mode" id="mode-pickup" value="pickup">
+
+      <!-- ==================== 2. TITLE & SWITCH ==================== -->
+      <section class="order-hero" aria-labelledby="order-title">
+        <div class="container">
+          <div class="order-hero__top">
+            <div class="order-hero__text">
+              <span class="eyebrow">Order &amp; Contact</span>
+              <h1 id="order-title" class="page-heading">
+                Let’s get you <span class="highlight-word">fed.</span>
+              </h1>
+              <p>This is where a craving turns into a meal.</p>
+            </div>
+
+            <div class="round-stamp order-hero__stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <path id="stamp-circle-order" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text fill="#1A1A1A" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.8">
+                  <textPath href="#stamp-circle-order" startOffset="2%">FRESH DAILY * IBADAN * COME HUNGRY *</textPath>
+                </text>
+                <path d="M60 44C68 48 70 58 60 72C50 58 52 48 60 44Z" fill="#1F6B3A"/>
+                <path d="M60 49V75" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="order-switch-wrap">
+            <div class="order-switch" role="group" aria-label="Order method">
+              <label class="order-switch__btn" for="mode-delivery">
+                <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
+                <span>Delivery</span>
+              </label>
+              <label class="order-switch__btn" for="mode-pickup">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span>Pickup</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. HOW IT WORKS ==================== -->
+      <section class="steps-section" aria-label="How to order">
+        <div class="container">
+          <ol class="steps-list">
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">1</span>
+              <div>
+                <h2 class="step-card__title">Explore</h2>
+                <p class="step-card__desc">Explore the menu and choose what you love.</p>
+              </div>
+              <i class="fa-solid fa-chevron-right step-card__arrow" aria-hidden="true"></i>
+            </li>
+
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">2</span>
+              <div>
+                <h2 class="step-card__title">Pick</h2>
+                <p class="step-card__desc">Pick your meals, how many, and any extras.</p>
+              </div>
+              <i class="fa-solid fa-chevron-right step-card__arrow" aria-hidden="true"></i>
+            </li>
+
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">3</span>
+              <div>
+                <h2 class="step-card__title">Send</h2>
+                <p class="step-card__desc">Fill in your details and send your order.</p>
+              </div>
+              <i class="fa-solid fa-chevron-right step-card__arrow" aria-hidden="true"></i>
+            </li>
+
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">4</span>
+              <div>
+                <h2 class="step-card__title">Pay</h2>
+                <p class="step-card__desc">Pay, then wait for delivery or come for pickup.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== 4 & 5. MAIN ORDER AREA + DETAILS ==================== -->
+      <section class="order-main-section" aria-labelledby="choose-dishes-title">
+        <div class="container order-layout">
+          <div>
+            <!-- 01 - CHOOSE YOUR DISHES -->
+            <div class="order-block-head">
+              <span class="eyebrow">01 — Choose Your Dishes</span>
+              <h2 id="choose-dishes-title" class="section-heading">
+                Build your <em>plate.</em>
+              </h2>
+            </div>
+
+            <div class="dish-groups">
+              <!-- Group 1: Specials (Open by default) -->
+              <details class="dish-group" open>
+                <summary class="dish-group__summary">
+                  <span>Specials (2)</span>
+                  <span class="dish-group__toggle-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                </summary>
+                <div class="dish-picker-list">
+                  <div class="dish-row">
+                    <div class="dish-row__img">
+                      <img src="images/sunday-jollof-plate.svg" alt="Sunday Jollof Plate">
+                    </div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top">
+                          <span class="dish-row__name">Sunday Jollof Plate</span>
+                          <span class="price-tag">₦5,500</span>
+                        </div>
+                        <p class="dish-row__desc">Party-style jollof with grilled chicken.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill">
+                          <span class="qty-pill__label">Qty</span>
+                          <input class="qty-pill__input" type="number" name="qty_sunday_jollof" min="1" max="20" value="1" aria-label="Quantity for Sunday Jollof Plate">
+                        </label>
+                        <input class="add-check" type="checkbox" id="add-sunday-jollof" name="dish[]" value="Sunday Jollof Plate" checked>
+                        <label class="add-pill" for="add-sunday-jollof">
+                          <span class="add-pill__idle">+ Add</span>
+                          <span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img">
+                      <img src="images/egusi-pounded-yam.svg" alt="Egusi &amp; Pounded Yam">
+                    </div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top">
+                          <span class="dish-row__name">Egusi &amp; Pounded Yam</span>
+                          <span class="price-tag">₦3,500</span>
+                        </div>
+                        <p class="dish-row__desc">Rich melon-seed soup with soft pounded yam.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill">
+                          <span class="qty-pill__label">Qty</span>
+                          <input class="qty-pill__input" type="number" name="qty_egusi" min="1" max="20" value="1" aria-label="Quantity for Egusi &amp; Pounded Yam">
+                        </label>
+                        <input class="add-check" type="checkbox" id="add-egusi" name="dish[]" value="Egusi & Pounded Yam">
+                        <label class="add-pill" for="add-egusi">
+                          <span class="add-pill__idle">+ Add</span>
+                          <span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Group 2: Appetizers (Open by default) -->
+              <details class="dish-group" open>
+                <summary class="dish-group__summary">
+                  <span>Appetizers (3)</span>
+                  <span class="dish-group__toggle-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                </summary>
+                <div class="dish-picker-list">
+                  <div class="dish-row">
+                    <div class="dish-row__img">
+                      <img src="images/puff-puff.svg" alt="Puff-Puff">
+                    </div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top">
+                          <span class="dish-row__name">Puff-Puff</span>
+                          <span class="price-tag">₦1,500</span>
+                        </div>
+                        <p class="dish-row__desc">Golden, lightly sweet dough bites, served warm.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill">
+                          <span class="qty-pill__label">Qty</span>
+                          <input class="qty-pill__input" type="number" name="qty_puff_puff" min="1" max="20" value="1" aria-label="Quantity for Puff-Puff">
+                        </label>
+                        <input class="add-check" type="checkbox" id="add-puff-puff" name="dish[]" value="Puff-Puff">
+                        <label class="add-pill" for="add-puff-puff">
+                          <span class="add-pill__idle">+ Add</span>
+                          <span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img">
+                      <img src="images/moi-moi.svg" alt="Moi Moi">
+                    </div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top">
+                          <span class="dish-row__name">Moi Moi</span>
+                          <span class="price-tag">₦1,000</span>
+                        </div>
+                        <p class="dish-row__desc">Steamed bean pudding with peppers and onion.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill">
+                          <span class="qty-pill__label">Qty</span>
+                          <input class="qty-pill__input" type="number" name="qty_moi_moi" min="1" max="20" value="1" aria-label="Quantity for Moi Moi">
+                        </label>
+                        <input class="add-check" type="checkbox" id="add-moi-moi" name="dish[]" value="Moi Moi">
+                        <label class="add-pill" for="add-moi-moi">
+                          <span class="add-pill__idle">+ Add</span>
+                          <span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img">
+                      <img src="images/suya-skewers.svg" alt="Suya Skewers">
+                    </div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top">
+                          <span class="dish-row__name">Suya Skewers</span>
+                          <span class="price-tag">₦2,500</span>
+                        </div>
+                        <p class="dish-row__desc">Grilled beef with yaji spice, onions and tomato.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill">
+                          <span class="qty-pill__label">Qty</span>
+                          <input class="qty-pill__input" type="number" name="qty_suya" min="1" max="20" value="1" aria-label="Quantity for Suya Skewers">
+                        </label>
+                        <input class="add-check" type="checkbox" id="add-suya" name="dish[]" value="Suya Skewers" checked>
+                        <label class="add-pill" for="add-suya">
+                          <span class="add-pill__idle">+ Add</span>
+                          <span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Group 3: Mains -->
+              <details class="dish-group">
+                <summary class="dish-group__summary">
+                  <span>Mains (7)</span>
+                  <span class="dish-group__toggle-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                </summary>
+                <div class="dish-picker-list">
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/jollof-rice.svg" alt="Jollof Rice"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Jollof Rice</span><span class="price-tag">₦3,000</span></div>
+                        <p class="dish-row__desc">Smoky, party-style rice, the way it should be.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_jollof_rice" min="1" max="20" value="1" aria-label="Quantity for Jollof Rice"></label>
+                        <input class="add-check" type="checkbox" id="add-jollof-rice" name="dish[]" value="Jollof Rice">
+                        <label class="add-pill" for="add-jollof-rice"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/fried-rice.svg" alt="Fried Rice"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Fried Rice</span><span class="price-tag">₦3,000</span></div>
+                        <p class="dish-row__desc">Veggie-packed rice, light and tasty.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_fried_rice" min="1" max="20" value="1" aria-label="Quantity for Fried Rice"></label>
+                        <input class="add-check" type="checkbox" id="add-fried-rice" name="dish[]" value="Fried Rice">
+                        <label class="add-pill" for="add-fried-rice"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/egusi-pounded-yam.svg" alt="Pounded Yam &amp; Egusi Soup"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Pounded Yam &amp; Egusi Soup</span><span class="price-tag">₦3,500</span></div>
+                        <p class="dish-row__desc">Soft pounded yam with rich melon-seed soup.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_pounded_yam" min="1" max="20" value="1" aria-label="Quantity for Pounded Yam &amp; Egusi Soup"></label>
+                        <input class="add-check" type="checkbox" id="add-pounded-yam" name="dish[]" value="Pounded Yam & Egusi Soup">
+                        <label class="add-pill" for="add-pounded-yam"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/amala-ewedu.svg" alt="Amala &amp; Ewedu"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Amala &amp; Ewedu</span><span class="price-tag">₦3,500</span></div>
+                        <p class="dish-row__desc">Soft amala with silky ewedu soup.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_amala" min="1" max="20" value="1" aria-label="Quantity for Amala &amp; Ewedu"></label>
+                        <input class="add-check" type="checkbox" id="add-amala" name="dish[]" value="Amala & Ewedu">
+                        <label class="add-pill" for="add-amala"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/white-rice-stew.svg" alt="White Rice &amp; Chicken Stew"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">White Rice &amp; Chicken Stew</span><span class="price-tag">₦4,000</span></div>
+                        <p class="dish-row__desc">Plain rice with a rich, bold chicken stew.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_white_rice" min="1" max="20" value="1" aria-label="Quantity for White Rice &amp; Chicken Stew"></label>
+                        <input class="add-check" type="checkbox" id="add-white-rice" name="dish[]" value="White Rice & Chicken Stew">
+                        <label class="add-pill" for="add-white-rice"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/catfish-peppersoup.svg" alt="Catfish Peppersoup"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Catfish Peppersoup</span><span class="price-tag">₦4,500</span></div>
+                        <p class="dish-row__desc">Hot, peppery broth with tender catfish.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_catfish" min="1" max="20" value="1" aria-label="Quantity for Catfish Peppersoup"></label>
+                        <input class="add-check" type="checkbox" id="add-catfish" name="dish[]" value="Catfish Peppersoup">
+                        <label class="add-pill" for="add-catfish"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/jollof-spaghetti.svg" alt="Jollof Spaghetti"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Jollof Spaghetti</span><span class="price-tag">₦3,000</span></div>
+                        <p class="dish-row__desc">Spaghetti cooked in smoky jollof sauce.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_spaghetti" min="1" max="20" value="1" aria-label="Quantity for Jollof Spaghetti"></label>
+                        <input class="add-check" type="checkbox" id="add-spaghetti" name="dish[]" value="Jollof Spaghetti">
+                        <label class="add-pill" for="add-spaghetti"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Group 4: Proteins & Sides -->
+              <details class="dish-group">
+                <summary class="dish-group__summary">
+                  <span>Proteins &amp; Sides (5)</span>
+                  <span class="dish-group__toggle-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                </summary>
+                <div class="dish-picker-list">
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/grilled-chicken.svg" alt="Grilled Chicken"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Grilled Chicken</span><span class="price-tag">₦3,000</span></div>
+                        <p class="dish-row__desc">Fresh off the grill, with a little heat.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_chicken" min="1" max="20" value="1" aria-label="Quantity for Grilled Chicken"></label>
+                        <input class="add-check" type="checkbox" id="add-chicken" name="dish[]" value="Grilled Chicken">
+                        <label class="add-pill" for="add-chicken"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/peppered-turkey.svg" alt="Peppered Turkey"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Peppered Turkey</span><span class="price-tag">₦4,000</span></div>
+                        <p class="dish-row__desc">Turkey tossed in a hot pepper sauce.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_turkey" min="1" max="20" value="1" aria-label="Quantity for Peppered Turkey"></label>
+                        <input class="add-check" type="checkbox" id="add-turkey" name="dish[]" value="Peppered Turkey">
+                        <label class="add-pill" for="add-turkey"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/fried-fish.svg" alt="Fried Fish"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Fried Fish</span><span class="price-tag">₦2,500</span></div>
+                        <p class="dish-row__desc">Crispy outside, soft inside.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_fish" min="1" max="20" value="1" aria-label="Quantity for Fried Fish"></label>
+                        <input class="add-check" type="checkbox" id="add-fish" name="dish[]" value="Fried Fish">
+                        <label class="add-pill" for="add-fish"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/beef.svg" alt="Beef"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Beef</span><span class="price-tag">₦1,500</span></div>
+                        <p class="dish-row__desc">Tender beef to go with any meal.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_beef" min="1" max="20" value="1" aria-label="Quantity for Beef"></label>
+                        <input class="add-check" type="checkbox" id="add-beef" name="dish[]" value="Beef">
+                        <label class="add-pill" for="add-beef"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/egg.svg" alt="Egg"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Egg</span><span class="price-tag">₦500</span></div>
+                        <p class="dish-row__desc">A simple boiled egg on the side.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_egg" min="1" max="20" value="1" aria-label="Quantity for Egg"></label>
+                        <input class="add-check" type="checkbox" id="add-egg" name="dish[]" value="Egg">
+                        <label class="add-pill" for="add-egg"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Group 5: Fast Food -->
+              <details class="dish-group">
+                <summary class="dish-group__summary">
+                  <span>Fast Food (3)</span>
+                  <span class="dish-group__toggle-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                </summary>
+                <div class="dish-picker-list">
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/chicken-burger.svg" alt="Chicken Burger"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Chicken Burger</span><span class="price-tag">₦4,000</span></div>
+                        <p class="dish-row__desc">Crispy chicken in a soft bun.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_burger" min="1" max="20" value="1" aria-label="Quantity for Chicken Burger"></label>
+                        <input class="add-check" type="checkbox" id="add-burger" name="dish[]" value="Chicken Burger">
+                        <label class="add-pill" for="add-burger"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/french-fries.svg" alt="French Fries"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">French Fries</span><span class="price-tag">₦2,000</span></div>
+                        <p class="dish-row__desc">Hot, golden and salted just right.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_fries" min="1" max="20" value="1" aria-label="Quantity for French Fries"></label>
+                        <input class="add-check" type="checkbox" id="add-fries" name="dish[]" value="French Fries">
+                        <label class="add-pill" for="add-fries"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/chicken-shawarma.svg" alt="Chicken Shawarma"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Chicken Shawarma</span><span class="price-tag">₦3,500</span></div>
+                        <p class="dish-row__desc">Chicken, veggies and sauce in a warm wrap.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_shawarma" min="1" max="20" value="1" aria-label="Quantity for Chicken Shawarma"></label>
+                        <input class="add-check" type="checkbox" id="add-shawarma" name="dish[]" value="Chicken Shawarma">
+                        <label class="add-pill" for="add-shawarma"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Group 6: Drinks -->
+              <details class="dish-group">
+                <summary class="dish-group__summary">
+                  <span>Drinks (6)</span>
+                  <span class="dish-group__toggle-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                </summary>
+                <div class="dish-picker-list">
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/fresh-fruit-juice.svg" alt="Fresh Fruit Juice"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Fresh Fruit Juice</span><span class="price-tag">₦2,000</span></div>
+                        <p class="dish-row__desc">Fruit juice made fresh, served cold.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_juice" min="1" max="20" value="1" aria-label="Quantity for Fresh Fruit Juice"></label>
+                        <input class="add-check" type="checkbox" id="add-juice" name="dish[]" value="Fresh Fruit Juice">
+                        <label class="add-pill" for="add-juice"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/zobo.svg" alt="Zobo"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Zobo</span><span class="price-tag">₦1,000</span></div>
+                        <p class="dish-row__desc">Chilled hibiscus drink with ginger and pineapple.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_zobo" min="1" max="20" value="1" aria-label="Quantity for Zobo"></label>
+                        <input class="add-check" type="checkbox" id="add-zobo" name="dish[]" value="Zobo" checked>
+                        <label class="add-pill" for="add-zobo"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/chapman.svg" alt="Chapman"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Chapman</span><span class="price-tag">₦2,000</span></div>
+                        <p class="dish-row__desc">Fizzy, fruity citrus mocktail with a splash of bitters.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_chapman" min="1" max="20" value="1" aria-label="Quantity for Chapman"></label>
+                        <input class="add-check" type="checkbox" id="add-chapman" name="dish[]" value="Chapman">
+                        <label class="add-pill" for="add-chapman"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/tigernut-drink.svg" alt="Tigernut Drink"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Tigernut Drink</span><span class="price-tag">₦1,500</span></div>
+                        <p class="dish-row__desc">Creamy, naturally sweet, served cold.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_tigernut" min="1" max="20" value="1" aria-label="Quantity for Tigernut Drink"></label>
+                        <input class="add-check" type="checkbox" id="add-tigernut" name="dish[]" value="Tigernut Drink">
+                        <label class="add-pill" for="add-tigernut"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/soft-drinks.svg" alt="Soft Drinks"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Soft Drinks</span><span class="price-tag">₦700</span></div>
+                        <p class="dish-row__desc">Your favorite fizzy drink, ice cold.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_soft" min="1" max="20" value="1" aria-label="Quantity for Soft Drinks"></label>
+                        <input class="add-check" type="checkbox" id="add-soft" name="dish[]" value="Soft Drinks">
+                        <label class="add-pill" for="add-soft"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dish-row">
+                    <div class="dish-row__img"><img src="images/bottled-water.svg" alt="Bottled Water"></div>
+                    <div class="dish-row__body">
+                      <div>
+                        <div class="dish-row__top"><span class="dish-row__name">Bottled Water</span><span class="price-tag">₦500</span></div>
+                        <p class="dish-row__desc">Cold, clean and simple.</p>
+                      </div>
+                      <div class="dish-row__controls">
+                        <label class="qty-pill"><span class="qty-pill__label">Qty</span><input class="qty-pill__input" type="number" name="qty_water" min="1" max="20" value="1" aria-label="Quantity for Bottled Water"></label>
+                        <input class="add-check" type="checkbox" id="add-water" name="dish[]" value="Bottled Water">
+                        <label class="add-pill" for="add-water"><span class="add-pill__idle">+ Add</span><span class="add-pill__added"><i class="fa-solid fa-check" aria-hidden="true"></i> Added</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- 02 - YOUR DETAILS -->
+            <div class="details-wrap" id="your-details">
+              <div class="order-block-head">
+                <span class="eyebrow">02 — Your Details</span>
+                <h2 class="section-heading">Where should we <em>send</em> it?</h2>
+              </div>
+
+              <div class="details-card">
+                <div class="form-field">
+                  <label class="form-field__label" for="full-name">Full name</label>
+                  <input class="form-field__input" type="text" id="full-name" name="full_name" placeholder="e.g. Tunde Adebayo" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-field__label" for="phone-number">Phone number</label>
+                  <input class="form-field__input" type="tel" id="phone-number" name="phone" placeholder="e.g. +234 800 000 0000" required>
+                </div>
+
+                <div class="form-field field-delivery">
+                  <label class="form-field__label" for="delivery-address">Delivery address</label>
+                  <input class="form-field__input" type="text" id="delivery-address" name="address" placeholder="Street, area &amp; nearest landmark in Ibadan">
+                </div>
+
+                <div class="form-field field-pickup">
+                  <label class="form-field__label" for="pickup-time">Pickup time (8:00 AM – 10:00 PM)</label>
+                  <input class="form-field__input" type="text" id="pickup-time" name="pickup_time" placeholder="e.g. Today at 1:30 PM">
+                </div>
+
+                <div class="form-field">
+                  <label class="form-field__label" for="order-notes">Notes</label>
+                  <textarea class="form-field__textarea" id="order-notes" name="notes" placeholder="Spice level or allergies"></textarea>
+                </div>
+
+                <button class="btn btn--orange" type="submit">
+                  <span>Place Order</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Sticky Summary Card (Desktop) / Fixed Bottom Bar (Phone) -->
+          <aside class="summary-sidebar" aria-label="Order summary">
+            <div class="summary-card__mobile-bar">
+              <div>
+                <span class="summary-card__mobile-label">3 items</span>
+                <span class="summary-card__mobile-sub">Total confirmed when received</span>
+              </div>
+              <a class="btn btn--orange btn--compact" href="#your-details">
+                <span>Place Order</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="summary-card__desktop-body">
+              <h3 class="summary-card__heading">Your order</h3>
+              <ul class="summary-card__list">
+                <li class="summary-card__row">
+                  <span>Sunday Jollof Plate × 1</span>
+                  <strong>₦5,500</strong>
+                </li>
+                <li class="summary-card__row">
+                  <span>Suya Skewers × 1</span>
+                  <strong>₦2,500</strong>
+                </li>
+                <li class="summary-card__row">
+                  <span>Zobo × 1</span>
+                  <strong>₦1,000</strong>
+                </li>
+              </ul>
+              <p class="summary-card__note">
+                We will confirm your total when we get your order. Pay by cash, bank transfer, or electronic payment.
+              </p>
+              <button class="btn btn--orange summary-card__submit" type="submit">
+                <span>Place Order</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== 6. CONFIRMATION (Pure CSS :target) ==================== -->
+      <section id="confirmation" class="confirm-screen" aria-labelledby="confirm-title">
+        <div class="container">
+          <div class="confirm-card">
+            <div class="round-stamp confirm-card__stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <path id="stamp-circle-confirm" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text fill="#1A1A1A" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.8">
+                  <textPath href="#stamp-circle-confirm" startOffset="2%">FRESH DAILY * IBADAN * COME HUNGRY *</textPath>
+                </text>
+                <path d="M60 44C68 48 70 58 60 72C50 58 52 48 60 44Z" fill="#1F6B3A"/>
+                <path d="M60 49V75" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="confirm-badge" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="confirm-title" class="confirm-card__heading font-display">
+              Thank you! Your food is <em>on its way.</em>
+            </h2>
+
+            <p class="confirm-note--delivery">Delivery usually takes 30 to 60 minutes.</p>
+            <p class="confirm-note--pickup">Pickup is usually ready in 15 to 25 minutes at Ring Road, Ibadan.</p>
+
+            <ul class="confirm-card__list">
+              <li class="confirm-card__item">
+                <span>Status</span>
+                <strong>Order received · Cooking fresh</strong>
+              </li>
+              <li class="confirm-card__item">
+                <span>Total confirmation</span>
+                <strong>Confirmed by phone or SMS</strong>
+              </li>
+              <li class="confirm-card__item">
+                <span>Payment</span>
+                <strong>Cash, transfer, or electronic</strong>
+              </li>
+            </ul>
+
+            <div class="confirm-card__actions">
+              <a class="btn btn--orange" href="#order-top">
+                <span>Edit Order</span>
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+              </a>
+              <a class="link-green" href="index.html">Back to Home</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <!-- ==================== 7. FAQ (<details> & <summary>) ==================== -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faq-title" class="section-heading">
+            Questions? We’ve got <em>answers.</em>
+          </h2>
+          <p>
+            Need a quick answer or help with a group order? Call us on <a class="link-green" href="tel:+2348000000000">+234 800 000 0000</a>.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__q">
+              <span>How long does delivery take?</span>
+              <span class="faq-item__icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <p class="faq-item__a">
+              About 30–60 minutes, depending on where you are and how busy we are.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Do you deliver to my area?</span>
+              <span class="faq-item__icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <p class="faq-item__a">
+              Yes, to selected areas across Ibadan. Delivery charges may apply.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Can I change or cancel my order?</span>
+              <span class="faq-item__icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <p class="faq-item__a">
+              Yes. Contact us right away on +234 800 000 0000 before we start cooking or send it out.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>How do I pay?</span>
+              <span class="faq-item__icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <p class="faq-item__a">
+              Cash, bank transfer, or other electronic payment.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Can I choose my spice level?</span>
+              <span class="faq-item__icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <p class="faq-item__a">
+              Yes. Write your preferred spice level or any food allergies inside the Notes box when placing your order.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>Do you take special orders or cater for events?</span>
+              <span class="faq-item__icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </summary>
+            <p class="faq-item__a">
+              Yes. Reach out for special meal requests and group orders.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT / FIND US ==================== -->
+    <section class="section contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-card__info">
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title" class="section-heading">
+              Come say <em>hello.</em>
+            </h2>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <span class="contact-row__label">Address</span>
+                <span>Ring Road, Ibadan, Oyo State, Nigeria</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row__label">Phone</span>
+                <a href="tel:+2348000000000">+234 800 000 0000</a>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row__label">Email</span>
+                <a href="mailto:hello@thecravespot.com">hello@thecravespot.com</a>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row__label">Hours</span>
+                <span>Monday to Sunday · 8:00 AM – 10:00 PM</span>
+              </div>
+            </div>
+
+            <div class="contact-socials" aria-label="Social media">
+              <a class="contact-social-pill" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook @thecravespot">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <a class="contact-social-pill" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram @thecravespot">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a class="contact-social-pill" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok @thecravespot">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card__map">
+            <div class="arch-wrap">
+              <div class="arch-shadow arch-shadow--orange" aria-hidden="true"></div>
+              <div class="arch-photo">
+                <img src="images/ibadan-map.svg" alt="Map showing The Crave Spot on Ring Road, Ibadan">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. SHARED FOOTER ==================== -->
+  <div class="site-footer-wrap">
+    <div class="wave-edge" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+        <path d="M0,48 L0,24 C240,0 480,48 720,24 C960,0 1200,48 1440,24 L1440,48 Z" fill="#1F6B3A"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="site-footer__motto">Come hungry. Leave <em>happy.</em></p>
+
+        <div class="site-footer__grid">
+          <div>
+            <h3 class="site-footer__heading">Address</h3>
+            <p class="site-footer__text">
+              Ring Road, Ibadan,<br>
+              Oyo State, Nigeria
+            </p>
+          </div>
+
+          <div>
+            <h3 class="site-footer__heading">Opening Hours</h3>
+            <p class="site-footer__text">
+              Every day (Monday – Sunday)<br>
+              8:00 AM – 10:00 PM
+            </p>
+          </div>
+
+          <div>
+            <h3 class="site-footer__heading">Quick Links &amp; Contact</h3>
+            <ul class="site-footer__links">
+              <li><a class="site-footer__link" href="index.html">Home</a></li>
+              <li><a class="site-footer__link" href="menu.html">Menu</a></li>
+              <li><a class="site-footer__link" href="order.html">Order &amp; Contact</a></li>
+              <li><a class="site-footer__link" href="tel:+2348000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i> +234 800 000 0000</a></li>
+              <li><a class="site-footer__link" href="mailto:hello@thecravespot.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> hello@thecravespot.com</a></li>
+            </ul>
+            <div class="social-row" aria-label="Social media">
+              <a class="social-pill" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook @thecravespot">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <a class="social-pill" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram @thecravespot">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a class="social-pill" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok @thecravespot">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 The Crave Spot · Ibadan</span>
+          <span>HTML &amp; CSS only · CSC 109 Group Project</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

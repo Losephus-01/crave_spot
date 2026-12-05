@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Warm golden Puff-Puff dough bites">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFF5E9"/>
+      <stop offset="100%" stop-color="#FADAB9"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="90" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="540" cy="520" r="110" fill="#1F6B3A" opacity="0.06"/>
+  
+  <g filter="url(#softShadow)">
+    <ellipse cx="300" cy="335" rx="195" ry="155" fill="#FFFFFF"/>
+    <ellipse cx="300" cy="335" rx="165" ry="125" fill="#FAF4EC"/>
+  </g>
+  <g stroke="#B86B1A" stroke-width="2">
+    <circle cx="235" cy="325" r="46" fill="#D98324"/>
+    <circle cx="320" cy="315" r="48" fill="#E3902E"/>
+    <circle cx="385" cy="340" r="44" fill="#D47B1E"/>
+    <circle cx="275" cy="375" r="46" fill="#DE8828"/>
+    <circle cx="350" cy="380" r="42" fill="#C97118"/>
+    <circle cx="285" cy="270" r="45" fill="#E89A38"/>
+  </g>
+  <!-- Highlights -->
+  <g fill="#FFE4B5" opacity="0.55">
+    <ellipse cx="272" cy="252" rx="14" ry="8" transform="rotate(-25 272 252)"/>
+    <ellipse cx="222" cy="308" rx="14" ry="8" transform="rotate(-25 222 308)"/>
+    <ellipse cx="312" cy="296" rx="14" ry="8" transform="rotate(-25 312 296)"/>
+  </g>
+
+</svg>

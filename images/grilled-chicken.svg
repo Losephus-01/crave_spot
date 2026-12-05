@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Fresh grilled chicken with light heat">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFF1E5"/>
+      <stop offset="100%" stop-color="#F8CEB0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="90" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="540" cy="520" r="110" fill="#1F6B3A" opacity="0.06"/>
+  
+  <g filter="url(#softShadow)">
+    <rect x="90" y="60" width="1020" height="240" rx="120" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(260,115)">
+    <ellipse cx="95" cy="65" rx="95" ry="56" fill="#A63F18"/>
+    <path d="M40 35 Q70 70 42 98 M95 25 Q125 65 95 102 M145 38 Q170 68 145 94" stroke="#6E230B" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(520,105)">
+    <ellipse cx="95" cy="70" rx="95" ry="58" fill="#BA4A1E"/>
+    <path d="M45 35 Q75 72 48 102 M100 28 Q130 68 100 106" stroke="#6E230B" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(780,120)">
+    <ellipse cx="85" cy="60" rx="85" ry="50" fill="#9E3B16"/>
+    <circle cx="15" cy="15" r="12" fill="#1F6B3A"/>
+    <circle cx="140" cy="90" r="10" fill="#F26B1D"/>
+  </g>
+
+</svg>

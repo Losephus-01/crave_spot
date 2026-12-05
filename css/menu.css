@@ -1,0 +1,640 @@
+/* ==========================================================================
+   THE CRAVE SPOT — Page 2: Menu (css/menu.css)
+   Mobile-first layout rules specific to menu.html
+   ========================================================================== */
+
+/* ---------- Menu Hero / Title ---------- */
+.menu-hero {
+  padding-top: 36px;
+  padding-bottom: 36px;
+  background-color: var(--white);
+}
+
+.menu-hero__top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.menu-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.menu-hero__stamp {
+  align-self: flex-end;
+}
+
+.spice-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-thin);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.spice-legend__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.spice-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Sticky Section Jump Nav ---------- */
+.menu-nav-bar {
+  position: sticky;
+  top: 74px;
+  z-index: 80;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-thin);
+  border-bottom: 1px solid var(--border-thin);
+  padding-block: 12px;
+}
+
+.menu-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.menu-nav-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--green);
+  background-color: var(--white);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.menu-pill:hover {
+  background-color: var(--light-green);
+  transform: translateY(-1px);
+}
+
+.menu-pill--active {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.menu-pill--active:hover {
+  background-color: var(--green-dark);
+}
+
+.menu-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(31, 107, 58, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu-pill--active .menu-pill__count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+/* ---------- Menu Sections & Alternating Backgrounds ---------- */
+.menu-section {
+  scroll-margin-top: 144px;
+}
+
+.menu-section__inner {
+  padding-block: 56px;
+}
+
+.menu-section--light-orange .menu-section__inner {
+  background-color: var(--light-orange);
+}
+
+.menu-section--white .menu-section__inner {
+  background-color: var(--white);
+}
+
+.menu-section--light-green .menu-section__inner {
+  background-color: var(--light-green);
+}
+
+/* Signature Section Header (01 - 06) */
+.menu-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--black);
+}
+
+.menu-sec-head__title-group {
+  position: relative;
+  display: inline-block;
+  padding-top: 18px;
+}
+
+.menu-sec-head__num {
+  position: absolute;
+  top: -12px;
+  left: -4px;
+  font-family: var(--font-display);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(31, 107, 58, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+.menu-sec-head__title {
+  position: relative;
+  z-index: 1;
+  font-size: 32px;
+  color: var(--green);
+}
+
+.menu-sec-head__note {
+  font-size: 15px;
+  color: var(--black);
+}
+
+/* ---------- Section 1: Specials (2 Large Feature Cards) ---------- */
+.specials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.special-card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.special-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.special-card__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.special-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.special-card__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.special-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* ---------- Section 2: Appetizers (3 Arch Items, No Card Box) ---------- */
+.appetizers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.app-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--black);
+  transition: transform var(--transition-fast);
+}
+
+.app-item:hover {
+  transform: translateY(-3px);
+}
+
+.app-item__photo {
+  aspect-ratio: 4 / 4.4;
+}
+
+.app-item__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.app-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* ---------- Section 3: Mains (Feature Left + Classic Dotted List Right) ---------- */
+.mains-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.mains-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mains-feature__photo-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 4.2;
+  background-color: var(--light-orange);
+}
+
+.mains-feature__photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mains-feature__stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 92px;
+  height: 92px;
+}
+
+.mains-feature__stamp svg {
+  width: 84px;
+  height: 84px;
+}
+
+.mains-feature__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* Dotted Menu List */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.menu-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+}
+
+.menu-list__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.menu-list__name {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 4.5vw, 21px);
+  font-weight: 700;
+  color: var(--black);
+  min-width: 0;
+}
+
+.menu-list__dots {
+  flex: 1 1 20px;
+  min-width: 16px;
+  border-bottom: 2px dotted rgba(26, 26, 26, 0.4);
+  transform: translateY(-4px);
+}
+
+.menu-list__price {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--black);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-list__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.menu-list__desc {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.menu-list__spice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* ---------- Section 4: Proteins & Sides (Wide Strip + 2-Col List) ---------- */
+.proteins-strip {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 36px;
+  background-color: var(--light-orange);
+  max-height: 220px;
+}
+
+.proteins-strip img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.proteins-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px 48px;
+}
+
+/* ---------- Section 5: Fast Food (3 Round Circles, Edge Overlap) ---------- */
+.fastfood-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+
+.circle-dish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.circle-dish:hover {
+  transform: translateY(-4px);
+}
+
+.circle-dish__photo {
+  width: min(210px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.circle-dish__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circle-dish__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.circle-dish__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- Section 6: Drinks (6 Round Photos, No Spice Tags) ---------- */
+.drinks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px 20px;
+}
+
+@media (min-width: 360px) {
+  .drinks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.drink-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  transition: transform var(--transition-fast);
+}
+
+.drink-card:hover {
+  transform: translateY(-3px);
+}
+
+.drink-card__photo {
+  width: min(136px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 26, 0.1);
+  background-color: var(--white);
+}
+
+.drink-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drink-card__name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.drink-card__desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 24ch;
+}
+
+/* ---------- Menu Bottom Call To Action (Green Wavy Band) ---------- */
+.menu-cta {
+  background-color: var(--green);
+  color: var(--white);
+  text-align: center;
+  padding-block: 56px 64px;
+}
+
+.menu-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.menu-cta__heading {
+  font-size: clamp(34px, 7vw, 48px);
+  color: var(--white);
+}
+
+.menu-cta__divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: var(--green);
+}
+
+/* ---------- Responsive Breakpoints (600px -> 2 col, 900px -> 3 col / Desktop, 1100px -> 6-col Drinks) ---------- */
+@media (min-width: 600px) {
+  .menu-hero__top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .menu-sec-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .specials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .appetizers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fastfood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drinks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .menu-section__inner {
+    padding-block: 76px;
+  }
+
+  .menu-sec-head__num {
+    font-size: 92px;
+    top: -22px;
+  }
+
+  .menu-sec-head__title {
+    font-size: 40px;
+  }
+
+  .special-card {
+    padding: 28px;
+  }
+
+  .special-card__title {
+    font-size: 32px;
+  }
+
+  .appetizers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mains-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+    gap: 56px;
+  }
+
+  .proteins-strip img {
+    height: 220px;
+  }
+
+  .proteins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fastfood-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .circle-dish__photo {
+    width: min(220px, 100%);
+  }
+
+  /* Signature overlap: center fast food circle peeks past section bottom edge */
+  .circle-dish--overlap {
+    transform: translateY(32px);
+  }
+
+  .circle-dish--overlap:hover {
+    transform: translateY(26px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .drinks-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

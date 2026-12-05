@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Grilled beef Suya skewers with onions and tomato">
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFF1E6"/>
+      <stop offset="100%" stop-color="#F7C8A8"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="80" cy="80" r="90" fill="#FFFFFF" opacity="0.18"/>
+  <circle cx="540" cy="520" r="110" fill="#1F6B3A" opacity="0.06"/>
+  
+  <g filter="url(#softShadow)">
+    <rect x="95" y="165" width="410" height="290" rx="44" fill="#FFFFFF"/>
+    <rect x="118" y="188" width="364" height="244" rx="30" fill="#FBF5EE" stroke="#E8DACB" stroke-width="3"/>
+  </g>
+  <!-- Skewers -->
+  <g transform="translate(150,235) rotate(-8)">
+    <line x1="-10" y1="22" x2="290" y2="22" stroke="#D9B382" stroke-width="6" stroke-linecap="round"/>
+    <rect x="30" y="4" width="48" height="36" rx="10" fill="#8C3B1E"/>
+    <rect x="88" y="2" width="52" height="40" rx="10" fill="#9E4322"/>
+    <rect x="150" y="6" width="46" height="34" rx="10" fill="#7D3218"/>
+    <rect x="206" y="4" width="48" height="36" rx="10" fill="#9E4322"/>
+  </g>
+  <g transform="translate(160,320) rotate(-4)">
+    <line x1="-10" y1="22" x2="290" y2="22" stroke="#D9B382" stroke-width="6" stroke-linecap="round"/>
+    <rect x="34" y="4" width="46" height="36" rx="10" fill="#9E4322"/>
+    <rect x="90" y="2" width="52" height="40" rx="10" fill="#803419"/>
+    <rect x="152" y="6" width="48" height="34" rx="10" fill="#9E4322"/>
+    <rect x="210" y="4" width="44" height="36" rx="10" fill="#8C3B1E"/>
+  </g>
+  <!-- Onion rings & tomato slices -->
+  <circle cx="420" cy="240" r="24" fill="none" stroke="#B64B8A" stroke-width="5"/>
+  <circle cx="435" cy="272" r="18" fill="none" stroke="#C9649E" stroke-width="4"/>
+  <circle cx="170" cy="390" r="22" fill="#E3422B"/>
+  <circle cx="170" cy="390" r="13" fill="#F2795A"/>
+
+</svg>
