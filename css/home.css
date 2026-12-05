@@ -422,11 +422,16 @@
   overflow: hidden;
   border: 2px solid rgba(31, 107, 58, 0.16);
   background-color: var(--white);
+  aspect-ratio: 4 / 3;
 }
 
-.find-us-card__map img {
+.find-us-card__map img,
+.find-us-card__map iframe {
+  display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
 }
 
 /* ---------- Call to Action Band ---------- */
