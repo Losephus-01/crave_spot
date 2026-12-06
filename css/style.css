@@ -469,8 +469,9 @@ h3 em,
 }
 
 .brand-logo__mark {
-  width: 34px;
+  width: auto;
   height: 34px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -713,7 +714,7 @@ h3 em,
   }
 
   .brand-logo__mark {
-    width: 38px;
+    width: auto;
     height: 38px;
   }
 }
